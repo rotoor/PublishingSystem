@@ -27,5 +27,17 @@ namespace PublishingSystem
         {
             Application.Exit();
         }
+
+        private void жанриToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using var form = new GenresForm();
+            form.ShowDialog(this);
+        }
+
+        private void друкарніToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using var form = new PrintersForm();
+            form.ShowDialog(this);
+        }
     }
 }

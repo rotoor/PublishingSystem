@@ -62,19 +62,21 @@
             // жанриToolStripMenuItem
             // 
             жанриToolStripMenuItem.Name = "жанриToolStripMenuItem";
-            жанриToolStripMenuItem.Size = new Size(124, 22);
+            жанриToolStripMenuItem.Size = new Size(180, 22);
             жанриToolStripMenuItem.Text = "Жанри";
+            жанриToolStripMenuItem.Click += жанриToolStripMenuItem_Click;
             // 
             // друкарніToolStripMenuItem
             // 
             друкарніToolStripMenuItem.Name = "друкарніToolStripMenuItem";
-            друкарніToolStripMenuItem.Size = new Size(124, 22);
+            друкарніToolStripMenuItem.Size = new Size(180, 22);
             друкарніToolStripMenuItem.Text = "Друкарні";
+            друкарніToolStripMenuItem.Click += друкарніToolStripMenuItem_Click;
             // 
             // авториToolStripMenuItem
             // 
             авториToolStripMenuItem.Name = "авториToolStripMenuItem";
-            авториToolStripMenuItem.Size = new Size(124, 22);
+            авториToolStripMenuItem.Size = new Size(180, 22);
             авториToolStripMenuItem.Text = "Автори";
             // 
             // книгиToolStripMenuItem
@@ -105,19 +107,19 @@
             // вхідToolStripMenuItem
             // 
             вхідToolStripMenuItem.Name = "вхідToolStripMenuItem";
-            вхідToolStripMenuItem.Size = new Size(180, 22);
+            вхідToolStripMenuItem.Size = new Size(154, 22);
             вхідToolStripMenuItem.Text = "Вхід";
             // 
             // проПрограмуToolStripMenuItem
             // 
             проПрограмуToolStripMenuItem.Name = "проПрограмуToolStripMenuItem";
-            проПрограмуToolStripMenuItem.Size = new Size(180, 22);
+            проПрограмуToolStripMenuItem.Size = new Size(154, 22);
             проПрограмуToolStripMenuItem.Text = "Про програму";
             // 
             // вихідToolStripMenuItem
             // 
             вихідToolStripMenuItem.Name = "вихідToolStripMenuItem";
-            вихідToolStripMenuItem.Size = new Size(180, 22);
+            вихідToolStripMenuItem.Size = new Size(154, 22);
             вихідToolStripMenuItem.Text = "Вихід";
             вихідToolStripMenuItem.Click += вихідToolStripMenuItem_Click;
             // 
