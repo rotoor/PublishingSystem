@@ -7,8 +7,7 @@ namespace PublishingSystem
 {
     public partial class GenresForm : Form
     {
-        private const string ConnectionString =
-            "Server=localhost;Port=3306;Database=publishing_radchuk;Uid=root;Pwd=;";
+        private static string ConnectionString => Database.ConnectionString;
 
         // Вимога п.9 методички: true = додавання; false = редагування.
         private bool insert_mode;
@@ -22,6 +21,7 @@ namespace PublishingSystem
         {
             insert_mode = true;
             LoadData();
+            searchBox.TextChanged += (_, _) => LoadData();
         }
 
         private void LoadData()
@@ -30,7 +30,8 @@ namespace PublishingSystem
             {
                 using var connection = new MySqlConnection(ConnectionString);
                 using var adapter = new MySqlDataAdapter(
-                    "SELECT * FROM genres ORDER BY GenreName;", connection);
+                    "SELECT * FROM genres WHERE GenreName LIKE @term ORDER BY GenreName;", connection);
+                adapter.SelectCommand.Parameters.AddWithValue("@term", "%" + searchBox.Text.Trim() + "%");
                 var ds = new DataSet();
                 adapter.Fill(ds, "genres");
                 dataGridView1.DataSource = ds;

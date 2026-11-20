@@ -22,6 +22,9 @@ namespace PublishingSystem
         private System.Windows.Forms.Button button1 = null!;
         private System.Windows.Forms.Button button2 = null!;
 
+        private TextBox searchBox = null!;
+        private Label searchLabel = null!;
+
         protected override void Dispose(bool disposing)
         {
             if (disposing)
@@ -53,9 +56,21 @@ namespace PublishingSystem
             comboBox1 = new ComboBox();
             button1 = new Button();
             button2 = new Button();
+            searchBox = new TextBox();
+            searchLabel = new Label();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             contextMenuStrip1.SuspendLayout();
             SuspendLayout();
+            //
+            // searchBox
+            //
+            searchBox.Name = "searchBox";
+            searchBox.Location = new Point(140, 24);
+            searchBox.Size = new Size(490, 23);
+            searchLabel.Name = "searchLabel";
+            searchLabel.Text = "Пошук:";
+            searchLabel.Location = new Point(30, 27);
+            searchLabel.Size = new Size(100, 21);
             // 
             // dataGridView1
             // 
@@ -239,6 +254,8 @@ namespace PublishingSystem
             BackColor = SystemColors.GrayText;
             ClientSize = new Size(684, 561);
             Controls.Add(dataGridView1);
+            Controls.Add(searchLabel);
+            Controls.Add(searchBox);
             Controls.Add(label1);
             Controls.Add(label2);
             Controls.Add(label3);

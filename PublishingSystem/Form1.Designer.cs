@@ -33,7 +33,9 @@
             жанриToolStripMenuItem = new ToolStripMenuItem();
             друкарніToolStripMenuItem = new ToolStripMenuItem();
             авториToolStripMenuItem = new ToolStripMenuItem();
+            покупціToolStripMenuItem = new ToolStripMenuItem();
             книгиToolStripMenuItem = new ToolStripMenuItem();
+            тиражіToolStripMenuItem = new ToolStripMenuItem();
             замовленняToolStripMenuItem = new ToolStripMenuItem();
             звітиToolStripMenuItem = new ToolStripMenuItem();
             системаToolStripMenuItem = new ToolStripMenuItem();
@@ -45,7 +47,7 @@
             // 
             // menuStrip1
             // 
-            menuStrip1.Items.AddRange(new ToolStripItem[] { довідникиToolStripMenuItem, книгиToolStripMenuItem, замовленняToolStripMenuItem, звітиToolStripMenuItem, системаToolStripMenuItem });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { довідникиToolStripMenuItem, книгиToolStripMenuItem, замовленняToolStripMenuItem, тиражіToolStripMenuItem, звітиToolStripMenuItem, системаToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Size = new Size(800, 24);
@@ -54,7 +56,7 @@
             // 
             // довідникиToolStripMenuItem
             // 
-            довідникиToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { жанриToolStripMenuItem, друкарніToolStripMenuItem, авториToolStripMenuItem });
+            довідникиToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { жанриToolStripMenuItem, друкарніToolStripMenuItem, авториToolStripMenuItem, покупціToolStripMenuItem });
             довідникиToolStripMenuItem.Name = "довідникиToolStripMenuItem";
             довідникиToolStripMenuItem.Size = new Size(76, 20);
             довідникиToolStripMenuItem.Text = "Довідники";
@@ -78,18 +80,33 @@
             авториToolStripMenuItem.Name = "авториToolStripMenuItem";
             авториToolStripMenuItem.Size = new Size(180, 22);
             авториToolStripMenuItem.Text = "Автори";
+            авториToolStripMenuItem.Click += авториToolStripMenuItem_Click;
+            // 
+            // покупціToolStripMenuItem
+            //
+            покупціToolStripMenuItem.Name = "покупціToolStripMenuItem";
+            покупціToolStripMenuItem.Text = "Покупці";
+            покупціToolStripMenuItem.Click += покупціToolStripMenuItem_Click;
             // 
             // книгиToolStripMenuItem
             // 
             книгиToolStripMenuItem.Name = "книгиToolStripMenuItem";
             книгиToolStripMenuItem.Size = new Size(52, 20);
             книгиToolStripMenuItem.Text = "Книги";
+            книгиToolStripMenuItem.Click += книгиToolStripMenuItem_Click;
+            // 
+            // тиражіToolStripMenuItem
+            //
+            тиражіToolStripMenuItem.Name = "тиражіToolStripMenuItem";
+            тиражіToolStripMenuItem.Text = "Тиражі";
+            тиражіToolStripMenuItem.Click += тиражіToolStripMenuItem_Click;
             // 
             // замовленняToolStripMenuItem
             // 
             замовленняToolStripMenuItem.Name = "замовленняToolStripMenuItem";
             замовленняToolStripMenuItem.Size = new Size(87, 20);
             замовленняToolStripMenuItem.Text = "Замовлення";
+            замовленняToolStripMenuItem.Click += замовленняToolStripMenuItem_Click;
             // 
             // звітиToolStripMenuItem
             // 
@@ -149,7 +166,9 @@
         private ToolStripMenuItem жанриToolStripMenuItem;
         private ToolStripMenuItem друкарніToolStripMenuItem;
         private ToolStripMenuItem авториToolStripMenuItem;
+        private ToolStripMenuItem покупціToolStripMenuItem;
         private ToolStripMenuItem книгиToolStripMenuItem;
+        private ToolStripMenuItem тиражіToolStripMenuItem;
         private ToolStripMenuItem замовленняToolStripMenuItem;
         private ToolStripMenuItem звітиToolStripMenuItem;
         private ToolStripMenuItem системаToolStripMenuItem;

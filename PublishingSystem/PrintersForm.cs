@@ -7,8 +7,7 @@ namespace PublishingSystem
 {
     public partial class PrintersForm : Form
     {
-        private const string ConnectionString =
-            "Server=localhost;Port=3306;Database=publishing_radchuk;Uid=root;Pwd=;";
+        private static string ConnectionString => Database.ConnectionString;
 
         // Вимога п.9 та п.21 методички.
         private bool insert_mode;
@@ -23,6 +22,7 @@ namespace PublishingSystem
             insert_mode = true;
             LoadData();
             LoadContactPeople();
+            searchBox.TextChanged += (_, _) => LoadData();
         }
 
         private void LoadData()
@@ -31,7 +31,8 @@ namespace PublishingSystem
             {
                 using var connection = new MySqlConnection(ConnectionString);
                 using var adapter = new MySqlDataAdapter(
-                    "SELECT * FROM printers ORDER BY PrinterName;", connection);
+                    "SELECT * FROM printers WHERE PrinterName LIKE @term ORDER BY PrinterName;", connection);
+                adapter.SelectCommand.Parameters.AddWithValue("@term", "%" + searchBox.Text.Trim() + "%");
                 var ds = new DataSet();
                 adapter.Fill(ds, "printers");
                 dataGridView1.DataSource = ds;
