@@ -1,85 +1,132 @@
 using MySql.Data.MySqlClient;
 
 namespace PublishingSystem;
+
+// Дві пов'язані таблиці: книги (основна) та авторство обраної книги (підпорядкована).
 public partial class BooksForm : Form
 {
     private readonly CrudController controller;
+    private readonly CrudController bookAuthors;
+    private readonly long? selectedBookId;
+    private long currentBookId;
+
     public BooksForm(long? selectedBookId = null)
     {
         InitializeComponent();
-        controller = new CrudController(grid,saveButton,cancelButton,editItem,deleteItem,
-            "books", "BookId", "SELECT b.*, g.GenreName FROM books b JOIN genres g ON g.GenreId=b.GenreId", "b.Title",
+        this.selectedBookId = selectedBookId;
+
+        // CRUD книг (збережено з попереднього проєкту).
+        controller = new CrudController(grid, saveButton, cancelButton, editItem, deleteItem,
+            "books", "BookId",
+            "SELECT b.*, g.GenreName FROM books b JOIN genres g ON g.GenreId=b.GenreId", "b.Title",
             new EditorField[] {
-            new EditorField("Title", title, true),
-            new EditorField("GenreId", genre, true),
-            new EditorField("CostPrice", costPrice, true),
-            new EditorField("PublishYear", publishYear, true),
-            new EditorField("ISBN", isbn, false),
-            new EditorField("PageCount", pages, true),
-            new EditorField("PlannedPrice", price, true),
-            new EditorField("Annotation", annotation, false)
-            }, new Dictionary<string,string> {
-            { "BookId", "Код книги" },
-            { "Title", "Назва книги" },
-            { "GenreId", "Код жанру" },
-            { "GenreName", "Жанр" },
-            { "CostPrice", "Собівартість" },
-            { "PublishYear", "Рік" },
-            { "ISBN", "ISBN" },
-            { "PageCount", "Сторінки" },
-            { "PlannedPrice", "Ціна" },
-            { "Annotation", "Анотація" }
+                new("Title", title, true), new("GenreId", genre, true),
+                new("CostPrice", costPrice, true), new("PublishYear", publishYear, true),
+                new("ISBN", isbn), new("PageCount", pages, true),
+                new("PlannedPrice", price, true), new("Annotation", annotation)
+            },
+            new Dictionary<string, string> {
+                {"BookId", "Код книги"}, {"Title", "Назва книги"},
+                {"GenreId", "Код жанру"}, {"GenreName", "Жанр"},
+                {"CostPrice", "Собівартість"}, {"PublishYear", "Рік"},
+                {"ISBN", "ISBN"}, {"PageCount", "Сторінки"},
+                {"PlannedPrice", "Ціна"}, {"Annotation", "Анотація"}
             });
-        relatedAuthorsItem.Click += (_,_) => ShowAuthors();
-        relatedRunsItem.Click += (_,_) => ShowRuns();
-        Shown += (_,_) =>
-        {
-            try
-            {
-            ComboLookup.Fill(genre, "genres", "GenreId", "GenreName");
-                ComboLookup.Fill(genreFilter, "genres", "GenreId", "GenreName");
-                if (genreFilter.DataSource is System.Data.DataTable genreTable)
-                {
-                    var allRow = genreTable.NewRow();
-                    allRow["GenreId"] = 0L;
-                    allRow["GenreName"] = "Усі жанри";
-                    genreTable.Rows.InsertAt(allRow, 0);
-                    genreFilter.SelectedIndex = 0;
-                }
-                controller.Filter = () => {
-                    var parts = new List<string>();
-                    var args = new List<MySqlParameter>();
-                    if (genreFilter.SelectedIndex > 0) {
-                        parts.Add("b.GenreId=@genreId");
-                        args.Add(new MySqlParameter("@genreId", genreFilter.SelectedValue));
-                    }
-                    if (selectedBookId.HasValue) {
-                        parts.Add("b.BookId=@bookId");
-                        args.Add(new MySqlParameter("@bookId", selectedBookId.Value));
-                    }
-                    if (authorsOnly.Checked) parts.Add("EXISTS (SELECT 1 FROM bookauthors ba WHERE ba.BookId=b.BookId)");
-                    if (!string.IsNullOrWhiteSpace(searchBox.Text)) {
-                        parts.Add("b.Title LIKE @term");
-                        args.Add(new MySqlParameter("@term", "%" + searchBox.Text.Trim() + "%"));
-                    }
-                    return new QueryFilter(string.Join(" AND ", parts), args);
-                };
-                authorsOnly.CheckedChanged += (_,_) => controller.Reload();
-                genreFilter.SelectionChangeCommitted += (_,_) => controller.Reload();
-                searchBox.TextChanged += (_,_) => controller.Reload();
-                controller.Clear();
-                controller.Reload();
-            }
-            catch(Exception ex) { MessageBox.Show("Помилка підключення: " + ex.Message); }
+
+        // CRUD bookauthors: друга таблиця з ПІБ авторів книги.
+        bookAuthors = new CrudController(authorsGrid, saveAuthorLinkButton, cancelAuthorLinkButton,
+            authorLinkEditItem, authorLinkDeleteItem,
+            "bookauthors", "BookAuthorId",
+            "SELECT ba.BookAuthorId, ba.BookId, ba.AuthorId, a.FullName, ba.AuthorRole, ba.RoyaltyShare " +
+            "FROM bookauthors ba JOIN authors a ON a.AuthorId=ba.AuthorId", "a.FullName",
+            new EditorField[] {
+                new("AuthorId", bookAuthorSelect, true),
+                new("AuthorRole", bookAuthorRole, true),
+                new("RoyaltyShare", bookAuthorShare, true)
+            },
+            new Dictionary<string, string> {
+                {"BookAuthorId", "Код зв’язку"}, {"BookId", "Код книги"},
+                {"AuthorId", "Код автора"}, {"FullName", "Автор"},
+                {"AuthorRole", "Роль автора"}, {"RoyaltyShare", "Частка гонорару, %"}
+            });
+        bookAuthors.Filter = () => new QueryFilter("ba.BookId=@bookId",
+            new List<MySqlParameter> { new("@bookId", currentBookId) });
+        bookAuthors.FixedInsertValues = () => {
+            if (currentBookId == 0)
+                throw new InvalidOperationException("Спочатку виберіть книгу у верхній таблиці.");
+            return new Dictionary<string, object> { { "BookId", currentBookId } };
         };
+
+        controller.SelectionChanged += (_, _) => OnBookSelectionChanged();
+        relatedAuthorsItem.Click += (_, _) => authorsGrid.Focus();
+        relatedRunsItem.Click += (_, _) => ShowRuns();
+        Shown += (_, _) => InitializeData();
     }
 
-    private void ShowAuthors()
+    private void InitializeData()
     {
-        if (controller.SelectedId is not long id) return;
-        using var form = new BookAuthorsForm(id);
-        form.ShowDialog(this);
-        controller.Reload(id);
+        try
+        {
+            ComboLookup.Fill(genre, "genres", "GenreId", "GenreName");
+            ComboLookup.Fill(genreFilter, "genres", "GenreId", "GenreName");
+            ComboLookup.Fill(bookAuthorSelect, "authors", "AuthorId", "FullName");
+            if (genreFilter.DataSource is System.Data.DataTable genreTable)
+            {
+                var allRow = genreTable.NewRow();
+                allRow["GenreId"] = 0L;
+                allRow["GenreName"] = "Усі жанри";
+                genreTable.Rows.InsertAt(allRow, 0);
+                genreFilter.SelectedIndex = 0;
+            }
+
+            controller.Filter = () =>
+            {
+                var parts = new List<string>();
+                var args = new List<MySqlParameter>();
+                if (genreFilter.SelectedIndex > 0)
+                {
+                    parts.Add("b.GenreId=@genreId");
+                    args.Add(new MySqlParameter("@genreId", genreFilter.SelectedValue));
+                }
+                if (selectedBookId.HasValue)
+                {
+                    parts.Add("b.BookId=@bookId");
+                    args.Add(new MySqlParameter("@bookId", selectedBookId.Value));
+                }
+                if (authorsOnly.Checked)
+                    parts.Add("EXISTS (SELECT 1 FROM bookauthors ba WHERE ba.BookId=b.BookId)");
+                if (!string.IsNullOrWhiteSpace(searchBox.Text))
+                {
+                    parts.Add("b.Title LIKE @term");
+                    args.Add(new MySqlParameter("@term", "%" + searchBox.Text.Trim() + "%"));
+                }
+                return new QueryFilter(string.Join(" AND ", parts), args);
+            };
+
+            authorsOnly.CheckedChanged += (_, _) => controller.Reload();
+            genreFilter.SelectionChangeCommitted += (_, _) => controller.Reload();
+            searchBox.TextChanged += (_, _) => controller.Reload();
+            controller.Clear();
+            bookAuthors.Clear();
+            controller.Reload();
+        }
+        catch (Exception ex) { MessageBox.Show("Помилка завантаження: " + ex.Message); }
+    }
+
+    private void OnBookSelectionChanged()
+    {
+        currentBookId = controller.SelectedId ?? 0;
+        authorsSectionLabel.Text = currentBookId == 0
+            ? "Автори книги — виберіть книгу у верхній таблиці"
+            : "Автори книги: " + Convert.ToString(controller.SelectedValue("Title"));
+
+        bookAuthors.Clear();
+        bool hasBook = currentBookId != 0;
+        authorsGrid.Enabled = hasBook;
+        saveAuthorLinkButton.Enabled = hasBook;
+        cancelAuthorLinkButton.Enabled = hasBook;
+        if (hasBook) bookAuthors.Reload();
+        else authorsGrid.DataSource = null;
     }
 
     private void ShowRuns()

@@ -25,9 +25,6 @@
     <Compile Update="BooksForm.cs"><SubType>Form</SubType></Compile>
     <Compile Update="BooksForm.Designer.cs"><DependentUpon>BooksForm.cs</DependentUpon></Compile>
     <EmbeddedResource Update="BooksForm.resx"><DependentUpon>BooksForm.cs</DependentUpon></EmbeddedResource>
-    <Compile Update="BookAuthorsForm.cs"><SubType>Form</SubType></Compile>
-    <Compile Update="BookAuthorsForm.Designer.cs"><DependentUpon>BookAuthorsForm.cs</DependentUpon></Compile>
-    <EmbeddedResource Update="BookAuthorsForm.resx"><DependentUpon>BookAuthorsForm.cs</DependentUpon></EmbeddedResource>
     <Compile Update="OrdersForm.cs"><SubType>Form</SubType></Compile>
     <Compile Update="OrdersForm.Designer.cs"><DependentUpon>OrdersForm.cs</DependentUpon></Compile>
     <EmbeddedResource Update="OrdersForm.resx"><DependentUpon>OrdersForm.cs</DependentUpon></EmbeddedResource>
