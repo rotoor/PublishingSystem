@@ -26,6 +26,9 @@ internal sealed class CrudController
     public Func<QueryFilter>? Filter { get; set; }
     public Func<Dictionary<string, object>>? FixedInsertValues { get; set; }
     public Action? AfterSave { get; set; }
+    // Необов’язкові бізнес-операції замінюють звичайний SQL (склад, замовлення, тиражі).
+    public Func<Dictionary<string, object>, long?, long>? CustomSave { get; set; }
+    public Action<long>? CustomDelete { get; set; }
     public event EventHandler? SelectionChanged;
 
     public CrudController(DataGridView grid, Button save, Button cancel,
@@ -204,7 +207,11 @@ internal sealed class CrudController
             if (values.Count == 0) return;
             var parameters = values.Select((kv, i) => new MySqlParameter("@p" + i, kv.Value)).ToList();
             long savedId;
-            if (insertMode)
+            if (CustomSave != null)
+            {
+                savedId = CustomSave(values, insertMode ? null : editingId);
+            }
+            else if (insertMode)
             {
                 string columns = string.Join(", ", values.Keys.Select(k => "`" + k + "`"));
                 string tokens = string.Join(", ", values.Keys.Select((_, i) => "@p" + i));
@@ -231,7 +238,8 @@ internal sealed class CrudController
             MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
         try
         {
-            Database.Execute($"DELETE FROM `{tableName}` WHERE `{idColumn}`=@id",
+            if (CustomDelete != null) CustomDelete(id);
+            else Database.Execute($"DELETE FROM `{tableName}` WHERE `{idColumn}`=@id",
                 new[] { new MySqlParameter("@id", id) });
             Clear();
             Reload();

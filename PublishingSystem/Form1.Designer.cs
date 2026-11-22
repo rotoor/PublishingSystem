@@ -1,4 +1,4 @@
-﻿namespace PublishingSystem
+namespace PublishingSystem
 {
     partial class Form1
     {
@@ -36,6 +36,7 @@
             покупціToolStripMenuItem = new ToolStripMenuItem();
             книгиToolStripMenuItem = new ToolStripMenuItem();
             тиражіToolStripMenuItem = new ToolStripMenuItem();
+            складToolStripMenuItem = new ToolStripMenuItem();
             замовленняToolStripMenuItem = new ToolStripMenuItem();
             звітиToolStripMenuItem = new ToolStripMenuItem();
             системаToolStripMenuItem = new ToolStripMenuItem();
@@ -47,7 +48,7 @@
             // 
             // menuStrip1
             // 
-            menuStrip1.Items.AddRange(new ToolStripItem[] { довідникиToolStripMenuItem, книгиToolStripMenuItem, замовленняToolStripMenuItem, тиражіToolStripMenuItem, звітиToolStripMenuItem, системаToolStripMenuItem });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { довідникиToolStripMenuItem, книгиToolStripMenuItem, замовленняToolStripMenuItem, тиражіToolStripMenuItem, складToolStripMenuItem, звітиToolStripMenuItem, системаToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Size = new Size(800, 24);
@@ -101,6 +102,12 @@
             тиражіToolStripMenuItem.Text = "Тиражі";
             тиражіToolStripMenuItem.Click += тиражіToolStripMenuItem_Click;
             // 
+            // складToolStripMenuItem
+            //
+            складToolStripMenuItem.Name = "складToolStripMenuItem";
+            складToolStripMenuItem.Text = "Склад";
+            складToolStripMenuItem.Click += складToolStripMenuItem_Click;
+            //
             // замовленняToolStripMenuItem
             // 
             замовленняToolStripMenuItem.Name = "замовленняToolStripMenuItem";
@@ -169,6 +176,7 @@
         private ToolStripMenuItem покупціToolStripMenuItem;
         private ToolStripMenuItem книгиToolStripMenuItem;
         private ToolStripMenuItem тиражіToolStripMenuItem;
+        private ToolStripMenuItem складToolStripMenuItem;
         private ToolStripMenuItem замовленняToolStripMenuItem;
         private ToolStripMenuItem звітиToolStripMenuItem;
         private ToolStripMenuItem системаToolStripMenuItem;

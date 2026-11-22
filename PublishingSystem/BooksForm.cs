@@ -18,7 +18,9 @@ public partial class BooksForm : Form
         // CRUD книг (збережено з попереднього проєкту).
         controller = new CrudController(grid, saveButton, cancelButton, editItem, deleteItem,
             "books", "BookId",
-            "SELECT b.*, g.GenreName FROM books b JOIN genres g ON g.GenreId=b.GenreId", "b.Title",
+            "SELECT b.*, g.GenreName, v.StockOnHand, v.Reserved, v.Available, v.StockStatus " +
+            "FROM books b JOIN genres g ON g.GenreId=b.GenreId " +
+            "JOIN vw_bookstock v ON v.BookId=b.BookId", "b.Title",
             new EditorField[] {
                 new("Title", title, true), new("GenreId", genre, true),
                 new("CostPrice", costPrice, true), new("PublishYear", publishYear, true),
@@ -27,10 +29,13 @@ public partial class BooksForm : Form
             },
             new Dictionary<string, string> {
                 {"BookId", "Код книги"}, {"Title", "Назва книги"},
+                {"MinimumStock", "Мін. запас"},
                 {"GenreId", "Код жанру"}, {"GenreName", "Жанр"},
                 {"CostPrice", "Собівартість"}, {"PublishYear", "Рік"},
                 {"ISBN", "ISBN"}, {"PageCount", "Сторінки"},
-                {"PlannedPrice", "Ціна"}, {"Annotation", "Анотація"}
+                {"PlannedPrice", "Ціна"}, {"Annotation", "Анотація"},
+                {"StockOnHand", "На складі"}, {"Reserved", "Резерв"},
+                {"Available", "Доступно"}, {"StockStatus", "Склад"}
             });
 
         // CRUD bookauthors: друга таблиця з ПІБ авторів книги.
@@ -134,5 +139,6 @@ public partial class BooksForm : Form
         if (controller.SelectedId is not long id) return;
         using var form = new PrintRunsForm(id);
         form.ShowDialog(this);
+        controller.Reload(id); // після отримання тиражу оновлюємо залишки у таблиці книг
     }
 }

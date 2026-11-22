@@ -36,6 +36,12 @@ public partial class OrdersForm : Form
                 {"BookId","Код книги"},{"Title","Книга"},{"Quantity","Кількість"},
                 {"SalePrice","Ціна"},{"Discount","Знижка, %"} });
 
+        // Збереження замовлень і позицій проходить через транзакційний складський сервіс.
+        orders.CustomSave = WarehouseService.SaveOrder;
+        orders.CustomDelete = WarehouseService.DeleteOrder;
+        orderItems.CustomSave = WarehouseService.SaveOrderItem;
+        orderItems.CustomDelete = WarehouseService.DeleteOrderItem;
+
         orders.Filter = () => new QueryFilter(
             "o.OrderDate >= @fromDate AND o.OrderDate < @toDate",
             new List<MySqlParameter> {
@@ -61,6 +67,7 @@ public partial class OrdersForm : Form
         {
             ComboLookup.Fill(customer,"customers","CustomerId","CustomerName");
             ComboLookup.Fill(book,"books","BookId","Title");
+            status.DropDownStyle = ComboBoxStyle.DropDownList;
             status.Items.AddRange(new object[] {"Нове", "В обробці", "Виконано", "Скасовано"});
             delivery.Items.AddRange(new object[] {"Нова пошта", "Укрпошта", "Самовивіз"});
             dateFrom.Value = new DateTime(2020,1,1);

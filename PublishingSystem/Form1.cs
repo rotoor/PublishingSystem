@@ -53,6 +53,12 @@ namespace PublishingSystem
             form.ShowDialog(this);
         }
 
+        private void складToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using var form = new StockForm();
+            form.ShowDialog(this);
+        }
+
         private void вихідToolStripMenuItem_Click(object sender, EventArgs e)
         {
             Application.Exit();

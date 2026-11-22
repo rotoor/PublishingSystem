@@ -27,6 +27,8 @@ public partial class PrintRunsForm : Form
             { "Title", "Книга" },
             { "PrinterName", "Друкарня" }
             });
+        controller.CustomSave = WarehouseService.SavePrintRun;
+        controller.CustomDelete = WarehouseService.DeletePrintRun;
         Shown += (_,_) =>
         {
             try
