@@ -4,6 +4,7 @@ namespace PublishingSystem;
 public partial class PrintRunsForm : Form
 {
     private readonly CrudController controller;
+    private bool dataInitialized;
     public PrintRunsForm(long? selectedBookId = null)
     {
         InitializeComponent();
@@ -53,8 +54,14 @@ public partial class PrintRunsForm : Form
                     cancelButton.Click += (_,_) => book.SelectedValue = selectedBookId.Value;
                 }
                 controller.Reload();
+                dataInitialized = true;
             }
             catch(Exception ex) { MessageBox.Show("Помилка підключення: " + ex.Message); }
+        };
+        Activated += (_, _) =>
+        {
+            if (dataInitialized && !controller.IsEditing)
+                controller.Reload(controller.SelectedId);
         };
     }
 }

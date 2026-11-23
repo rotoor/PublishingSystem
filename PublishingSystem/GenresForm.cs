@@ -11,10 +11,15 @@ namespace PublishingSystem
 
         // Вимога п.9 методички: true = додавання; false = редагування.
         private bool insert_mode;
+        private bool dataInitialized;
 
         public GenresForm()
         {
             InitializeComponent();
+            Activated += (_, _) =>
+            {
+                if (dataInitialized && insert_mode) LoadData();
+            };
         }
 
         private void GenresForm_Shown(object? sender, EventArgs e)
@@ -22,6 +27,7 @@ namespace PublishingSystem
             insert_mode = true;
             LoadData();
             searchBox.TextChanged += (_, _) => LoadData();
+            dataInitialized = true;
         }
 
         private void LoadData()

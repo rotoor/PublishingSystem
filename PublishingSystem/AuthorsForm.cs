@@ -8,6 +8,7 @@ public partial class AuthorsForm : Form
     private readonly CrudController controller;
     private readonly CrudController authorBooks;
     private long currentAuthorId;
+    private bool dataInitialized;
 
     public AuthorsForm()
     {
@@ -49,7 +50,12 @@ public partial class AuthorsForm : Form
         };
 
         controller.SelectionChanged += (_, _) => OnAuthorSelectionChanged();
-        Shown += (_, _) => InitializeData();
+        Shown += (_, _) => { InitializeData(); dataInitialized = true; };
+        Activated += (_, _) =>
+        {
+            if (dataInitialized && !controller.IsEditing && !authorBooks.IsEditing)
+                controller.Reload(controller.SelectedId);
+        };
     }
 
     private void InitializeData()

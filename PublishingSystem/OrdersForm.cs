@@ -6,6 +6,7 @@ public partial class OrdersForm : Form
     private readonly CrudController orders;
     private readonly CrudController orderItems;
     private long currentOrderId;
+    private bool dataInitialized;
 
     public OrdersForm()
     {
@@ -58,7 +59,13 @@ public partial class OrdersForm : Form
         viewBookButton.Click += (_,_) => OpenSelectedBook();
         showButton.Click += (_,_) => { if (dateTo.Value.Date < dateFrom.Value.Date)
             MessageBox.Show("Кінцева дата раніше початкової."); else orders.Reload(); };
-        Shown += (_,_) => InitializeData();
+        Shown += (_,_) => { InitializeData(); dataInitialized = true; };
+        Activated += (_, _) =>
+        {
+            if (!dataInitialized || orders.IsEditing || orderItems.IsEditing) return;
+            orders.Reload(orders.SelectedId);
+            if (currentOrderId != 0) orderItems.Reload(orderItems.SelectedId);
+        };
     }
 
     private void InitializeData()
@@ -87,9 +94,9 @@ public partial class OrdersForm : Form
             MessageBox.Show("Спочатку виберіть позицію замовлення.");
             return;
         }
-        using var form = new BooksForm(Convert.ToInt64(bookId));
-        form.ShowDialog(this);
-        orderItems.Reload();
+        long id = Convert.ToInt64(bookId);
+        WindowManager.Open("books:book:" + id, () => new BooksForm(id));
+        // Дані позицій будуть оновлені після повернення до замовлень.
     }
 
     private void OnOrderChanged()

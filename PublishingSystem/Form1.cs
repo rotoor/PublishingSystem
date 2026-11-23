@@ -25,38 +25,32 @@ namespace PublishingSystem
 
         private void авториToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            using var form = new AuthorsForm();
-            form.ShowDialog(this);
+            WindowManager.Open("authors", () => new AuthorsForm());
         }
 
         private void покупціToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            using var form = new CustomersForm();
-            form.ShowDialog(this);
+            WindowManager.Open("customers", () => new CustomersForm());
         }
 
         private void книгиToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            using var form = new BooksForm();
-            form.ShowDialog(this);
+            WindowManager.Open("books", () => new BooksForm());
         }
 
         private void замовленняToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            using var form = new OrdersForm();
-            form.ShowDialog(this);
+            WindowManager.Open("orders", () => new OrdersForm());
         }
 
         private void тиражіToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            using var form = new PrintRunsForm();
-            form.ShowDialog(this);
+            WindowManager.Open("printruns", () => new PrintRunsForm());
         }
 
         private void складToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            using var form = new StockForm();
-            form.ShowDialog(this);
+            WindowManager.Open("stock", () => new StockForm());
         }
 
         private void вихідToolStripMenuItem_Click(object sender, EventArgs e)
@@ -66,14 +60,12 @@ namespace PublishingSystem
 
         private void жанриToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            using var form = new GenresForm();
-            form.ShowDialog(this);
+            WindowManager.Open("genres", () => new GenresForm());
         }
 
         private void друкарніToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            using var form = new PrintersForm();
-            form.ShowDialog(this);
+            WindowManager.Open("printers", () => new PrintersForm());
         }
     }
 }

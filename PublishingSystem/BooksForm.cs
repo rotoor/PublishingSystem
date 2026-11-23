@@ -9,6 +9,7 @@ public partial class BooksForm : Form
     private readonly CrudController bookAuthors;
     private readonly long? selectedBookId;
     private long currentBookId;
+    private bool dataInitialized;
 
     public BooksForm(long? selectedBookId = null)
     {
@@ -65,7 +66,14 @@ public partial class BooksForm : Form
         controller.SelectionChanged += (_, _) => OnBookSelectionChanged();
         relatedAuthorsItem.Click += (_, _) => authorsGrid.Focus();
         relatedRunsItem.Click += (_, _) => ShowRuns();
-        Shown += (_, _) => InitializeData();
+        Shown += (_, _) => { InitializeData(); dataInitialized = true; };
+        Activated += (_, _) =>
+        {
+            // Після повернення з тиражів або замовлень оновлюємо залишки.
+            // Не чіпаємо дані, якщо користувач зараз редагує запис.
+            if (dataInitialized && !controller.IsEditing && !bookAuthors.IsEditing)
+                controller.Reload(controller.SelectedId);
+        };
     }
 
     private void InitializeData()
@@ -137,8 +145,7 @@ public partial class BooksForm : Form
     private void ShowRuns()
     {
         if (controller.SelectedId is not long id) return;
-        using var form = new PrintRunsForm(id);
-        form.ShowDialog(this);
-        controller.Reload(id); // після отримання тиражу оновлюємо залишки у таблиці книг
+        WindowManager.Open("printruns:book:" + id, () => new PrintRunsForm(id));
+        // Список книг оновлюється при повторній активації цього вікна.
     }
 }

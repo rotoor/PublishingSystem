@@ -7,6 +7,7 @@ namespace PublishingSystem;
 public partial class StockForm : Form
 {
     private bool reloading;
+    private bool dataInitialized;
 
     public StockForm()
     {
@@ -15,7 +16,8 @@ public partial class StockForm : Form
         refreshButton.Click += (_, _) => RefreshStock();
         saveAdjustmentButton.Click += (_, _) => SaveAdjustment();
         saveMinimumButton.Click += (_, _) => SaveMinimum();
-        Shown += (_, _) => RefreshStock();
+        Shown += (_, _) => { RefreshStock(); dataInitialized = true; };
+        Activated += (_, _) => { if (dataInitialized && !reloading) RefreshStock(); };
     }
 
     private long? CurrentBookId

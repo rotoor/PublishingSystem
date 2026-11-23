@@ -23,6 +23,8 @@ internal sealed class CrudController
     private bool loading;
     private long editingId;
 
+    public bool IsEditing => !insertMode;
+
     public Func<QueryFilter>? Filter { get; set; }
     public Func<Dictionary<string, object>>? FixedInsertValues { get; set; }
     public Action? AfterSave { get; set; }

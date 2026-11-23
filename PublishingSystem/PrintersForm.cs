@@ -11,10 +11,15 @@ namespace PublishingSystem
 
         // Вимога п.9 та п.21 методички.
         private bool insert_mode;
+        private bool dataInitialized;
 
         public PrintersForm()
         {
             InitializeComponent();
+            Activated += (_, _) =>
+            {
+                if (dataInitialized && insert_mode) LoadData();
+            };
         }
 
         private void PrintersForm_Shown(object? sender, EventArgs e)
@@ -23,6 +28,7 @@ namespace PublishingSystem
             LoadData();
             LoadContactPeople();
             searchBox.TextChanged += (_, _) => LoadData();
+            dataInitialized = true;
         }
 
         private void LoadData()

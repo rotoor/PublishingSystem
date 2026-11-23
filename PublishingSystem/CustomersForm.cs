@@ -4,6 +4,7 @@ namespace PublishingSystem;
 public partial class CustomersForm : Form
 {
     private readonly CrudController controller;
+    private bool dataInitialized;
     public CustomersForm()
     {
         InitializeComponent();
@@ -36,8 +37,14 @@ public partial class CustomersForm : Form
                 searchBox.TextChanged += (_,_) => controller.Reload();
                 controller.Clear();
                 controller.Reload();
+                dataInitialized = true;
             }
             catch(Exception ex) { MessageBox.Show("Помилка підключення: " + ex.Message); }
+        };
+        Activated += (_, _) =>
+        {
+            if (dataInitialized && !controller.IsEditing)
+                controller.Reload(controller.SelectedId);
         };
     }
 }
