@@ -7,6 +7,7 @@ namespace PublishingSystem
         public Form1()
         {
             InitializeComponent();
+            ReportsMenu.Attach(звітиToolStripMenuItem);
 
             string connectionString = Database.ConnectionString;
 
