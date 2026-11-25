@@ -348,20 +348,18 @@ internal static class OfficeReports
 
 internal static class ReportsMenu
 {
-    public static void Attach(ToolStripMenuItem reports)
+    public static void Attach(ToolStripMenuItem specification,
+        ToolStripMenuItem books, ToolStripMenuItem printers,
+        ToolStripMenuItem customers, ToolStripMenuItem stock)
     {
-        reports.DropDownItems.Clear();
-        reports.DropDownItems.Add("Специфікація замовлення (Word)", null,
-            (_, _) => WindowManager.Open("report:chooseorder", () => new OrderReportPickerForm()));
-        reports.DropDownItems.Add(new ToolStripSeparator());
-        reports.DropDownItems.Add("Рейтинг продажів книг (Excel)", null,
-            (_, _) => OfficeReports.SaveAndOpen(OfficeReports.GenerateTopBooks));
-        reports.DropDownItems.Add("Рейтинг друкарень (Excel)", null,
-            (_, _) => OfficeReports.SaveAndOpen(OfficeReports.GenerateTopPrinters));
-        reports.DropDownItems.Add("Рейтинг замовників (Excel)", null,
-            (_, _) => OfficeReports.SaveAndOpen(OfficeReports.GenerateTopCustomers));
-        reports.DropDownItems.Add("Залишки книг на складі (Excel)", null,
-            (_, _) => OfficeReports.SaveAndOpen(OfficeReports.GenerateStock));
+        // Пункти меню та їх іконки задані у Form1.Designer.cs та Form1.resx.
+        // Тут лише логіка натискань; вона не створює дублікатів у конструкторі.
+        specification.Click += (_, _) =>
+            WindowManager.Open("report:chooseorder", () => new OrderReportPickerForm());
+        books.Click += (_, _) => OfficeReports.SaveAndOpen(OfficeReports.GenerateTopBooks);
+        printers.Click += (_, _) => OfficeReports.SaveAndOpen(OfficeReports.GenerateTopPrinters);
+        customers.Click += (_, _) => OfficeReports.SaveAndOpen(OfficeReports.GenerateTopCustomers);
+        stock.Click += (_, _) => OfficeReports.SaveAndOpen(OfficeReports.GenerateStock);
     }
 }
 

@@ -1,17 +1,14 @@
-namespace PublishingSystem
+namespace PublishingSystem;
+
+internal static class Program
 {
-    internal static class Program
+    [STAThread]
+    static void Main()
     {
-        /// <summary>
-        ///  The main entry point for the application.
-        /// </summary>
-        [STAThread]
-        static void Main()
-        {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
-            ApplicationConfiguration.Initialize();
-            Application.Run(new Form1());
-        }
+        ApplicationConfiguration.Initialize();
+        using var login = new LoginForm();
+        if (login.ShowDialog() != DialogResult.OK || login.Session is null) return;
+        Database.Activate(login.Session);
+        Application.Run(new Form1());
     }
 }

@@ -38,10 +38,21 @@ partial class AuthorsForm
         base.Dispose(disposing);
     }
 
+    private Panel designerBanner = null!;
+    private PictureBox designerBannerIcon = null!;
+    private Label designerBannerTitle = null!;
+
     private void InitializeComponent()
     {
+        System.ComponentModel.ComponentResourceManager iconResources = new System.ComponentModel.ComponentResourceManager(typeof(AuthorsForm));
+        designerBanner = new Panel();
+        designerBannerIcon = new PictureBox();
+        designerBannerTitle = new Label();
         components = new System.ComponentModel.Container();
         grid = new DataGridView();
+        grid.EnableHeadersVisualStyles = false;
+        grid.BackgroundColor = Color.White;
+        grid.GridColor = Color.FromArgb(204, 220, 235);
         contextMenu = new ContextMenuStrip(components);
         editItem = new ToolStripMenuItem();
         deleteItem = new ToolStripMenuItem();
@@ -60,6 +71,9 @@ partial class AuthorsForm
         filterLabel = new Label();
         searchBox = new TextBox();
         booksGrid = new DataGridView();
+        booksGrid.EnableHeadersVisualStyles = false;
+        booksGrid.BackgroundColor = Color.White;
+        booksGrid.GridColor = Color.FromArgb(204, 220, 235);
         booksSectionLabel = new Label();
         booksMenu = new ContextMenuStrip(components);
         bookLinkEditItem = new ToolStripMenuItem();
@@ -79,7 +93,7 @@ partial class AuthorsForm
         // Стандартні кольори та шрифти DataGridView відповідно до лабораторних 6–8.
         var headerStyle = new DataGridViewCellStyle();
         headerStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
-        headerStyle.BackColor = SystemColors.ActiveCaption;
+        headerStyle.BackColor = Color.FromArgb(187, 216, 239);
         headerStyle.Font = new Font("Microsoft Sans Serif",8.25F,FontStyle.Bold);
         headerStyle.ForeColor = SystemColors.WindowText;
         headerStyle.SelectionBackColor = SystemColors.Highlight;
@@ -97,7 +111,7 @@ partial class AuthorsForm
         cellStyle.WrapMode = DataGridViewTriState.False;
         grid.DefaultCellStyle = cellStyle;
         grid.EnableHeadersVisualStyles = false;
-        grid.Location = new Point(30,60);
+        grid.Location = new Point(30,115);
         grid.Size = new Size(930,205);
         grid.ReadOnly = true;
         grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.DisplayedCells;
@@ -111,19 +125,19 @@ partial class AuthorsForm
                 fullNameLabel.Name = "fullNameLabel";
         fullNameLabel.Text = "ПІБ:";
         fullNameLabel.Font = new Font("Microsoft Sans Serif",8.25F,FontStyle.Bold);
-        fullNameLabel.Location = new Point(30,284);
+        fullNameLabel.Location = new Point(30,339);
         fullNameLabel.Size = new Size(125,22);
         fullName.Name = "fullName";
-        fullName.Location = new Point(158,281);
+        fullName.Location = new Point(158,336);
         fullName.Size = new Size(178,23);
         fullName.MaxLength = 100;
         birthDateLabel.Name = "birthDateLabel";
         birthDateLabel.Text = "Народження:";
         birthDateLabel.Font = new Font("Microsoft Sans Serif",8.25F,FontStyle.Bold);
-        birthDateLabel.Location = new Point(352,284);
+        birthDateLabel.Location = new Point(352,339);
         birthDateLabel.Size = new Size(125,22);
         birthDate.Name = "birthDate";
-        birthDate.Location = new Point(479,281);
+        birthDate.Location = new Point(479,336);
         birthDate.Size = new Size(150,23);
         birthDate.Format = DateTimePickerFormat.Short;
         birthDate.ShowCheckBox = true;
@@ -131,51 +145,52 @@ partial class AuthorsForm
         countryLabel.Name = "countryLabel";
         countryLabel.Text = "Країна:";
         countryLabel.Font = new Font("Microsoft Sans Serif",8.25F,FontStyle.Bold);
-        countryLabel.Location = new Point(30,316);
+        countryLabel.Location = new Point(30,371);
         countryLabel.Size = new Size(125,22);
         country.Name = "country";
-        country.Location = new Point(158,313);
+        country.Location = new Point(158,368);
         country.Size = new Size(178,23);
         country.MaxLength = 50;
         emailLabel.Name = "emailLabel";
         emailLabel.Text = "E-mail:";
         emailLabel.Font = new Font("Microsoft Sans Serif",8.25F,FontStyle.Bold);
-        emailLabel.Location = new Point(352,316);
+        emailLabel.Location = new Point(352,371);
         emailLabel.Size = new Size(125,22);
         email.Name = "email";
-        email.Location = new Point(479,313);
+        email.Location = new Point(479,368);
         email.Size = new Size(150,23);
         email.MaxLength = 100;
         biographyLabel.Name = "biographyLabel";
         biographyLabel.Text = "Біографія:";
         biographyLabel.Font = new Font("Microsoft Sans Serif",8.25F,FontStyle.Bold);
-        biographyLabel.Location = new Point(30,348);
+        biographyLabel.Location = new Point(30,403);
         biographyLabel.Size = new Size(125,22);
         biography.Name = "biography";
-        biography.Location = new Point(158,345);
+        biography.Location = new Point(158,400);
         biography.Size = new Size(178,23);
         biography.MaxLength = 32767;
         filterLabel.Name = "filterLabel";
         filterLabel.Text = "Пошук:";
-        filterLabel.Location = new Point(30,24);
+        filterLabel.Location = new Point(30,79);
         filterLabel.Size = new Size(115,20);
         searchBox.Name = "searchBox";
         searchBox.Text = "";
-        searchBox.Location = new Point(150,22);
+        searchBox.Location = new Point(150,77);
         searchBox.Size = new Size(810,23);
         saveButton.Name = "saveButton";
         saveButton.Text = "Зберегти";
         saveButton.Font = new Font("Microsoft Sans Serif",8.25F,FontStyle.Bold);
-        saveButton.Location = new Point(190,396);
+        saveButton.Location = new Point(190,451);
         saveButton.Size = new Size(140,30);
         cancelButton.Name = "cancelButton";
         cancelButton.Text = "Відміна";
         cancelButton.Font = new Font("Microsoft Sans Serif",8.25F,FontStyle.Bold);
-        cancelButton.Location = new Point(355,396);
+        cancelButton.Location = new Point(355,451);
         cancelButton.Size = new Size(140,30);
-        BackColor = SystemColors.GrayText;
-        ClientSize = new Size(990,736);
-        Text = "Автори";
+        BackColor = Color.FromArgb(234, 244, 252);
+        ClientSize = new Size(990,791);
+        Icon = (Icon?)iconResources.GetObject("$this.Icon");
+            Text = "Автори";
         Name = "AuthorsForm";
         MaximizeBox = false;
         MinimizeBox = false;
@@ -198,12 +213,12 @@ partial class AuthorsForm
         booksSectionLabel.Name = "booksSectionLabel";
         booksSectionLabel.Text = "Книги обраного автора";
         booksSectionLabel.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold);
-        booksSectionLabel.Location = new Point(30, 446);
+        booksSectionLabel.Location = new Point(30, 501);
         booksSectionLabel.Size = new Size(910, 22);
 
         var booksGridHeader = new DataGridViewCellStyle();
         booksGridHeader.Alignment = DataGridViewContentAlignment.MiddleCenter;
-        booksGridHeader.BackColor = SystemColors.ActiveCaption;
+        booksGridHeader.BackColor = Color.FromArgb(187, 216, 239);
         booksGridHeader.Font = new Font("Microsoft Sans Serif",8.25F,FontStyle.Bold);
         booksGridHeader.ForeColor = SystemColors.WindowText;
         booksGridHeader.SelectionBackColor = SystemColors.Highlight;
@@ -224,7 +239,7 @@ partial class AuthorsForm
         booksGrid.ReadOnly = true;
         booksGrid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.DisplayedCells;
         booksGrid.Name = "booksGrid";
-        booksGrid.Location = new Point(30, 476);
+        booksGrid.Location = new Point(30, 531);
         booksGrid.Size = new Size(585, 226);
         bookLinkEditItem.Name = "bookLinkEditItem";
         bookLinkEditItem.Text = "Редагувати";
@@ -235,31 +250,31 @@ partial class AuthorsForm
 
         authorBookLabel.Name = "authorBookLabel";
         authorBookLabel.Text = "Книга:";
-        authorBookLabel.Location = new Point(625, 492);
+        authorBookLabel.Location = new Point(625, 547);
         authorBookLabel.Size = new Size(110, 23);
         authorBookLabel.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold);
         authorBookSelect.Name = "authorBookSelect";
-        authorBookSelect.Location = new Point(745, 487);
+        authorBookSelect.Location = new Point(745, 542);
         authorBookSelect.Size = new Size(215, 23);
         authorBookSelect.DropDownStyle = ComboBoxStyle.DropDownList;
 
         authorBookRoleLabel.Name = "authorBookRoleLabel";
         authorBookRoleLabel.Text = "Роль:";
-        authorBookRoleLabel.Location = new Point(625, 526);
+        authorBookRoleLabel.Location = new Point(625, 581);
         authorBookRoleLabel.Size = new Size(110, 23);
         authorBookRoleLabel.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold);
         authorBookRole.Name = "authorBookRole";
-        authorBookRole.Location = new Point(745, 521);
+        authorBookRole.Location = new Point(745, 576);
         authorBookRole.Size = new Size(215, 23);
         authorBookRole.MaxLength = 50;
 
         authorBookShareLabel.Name = "authorBookShareLabel";
         authorBookShareLabel.Text = "Частка, %:";
-        authorBookShareLabel.Location = new Point(625, 560);
+        authorBookShareLabel.Location = new Point(625, 615);
         authorBookShareLabel.Size = new Size(110, 23);
         authorBookShareLabel.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold);
         authorBookShare.Name = "authorBookShare";
-        authorBookShare.Location = new Point(745, 555);
+        authorBookShare.Location = new Point(745, 610);
         authorBookShare.Size = new Size(215, 23);
         authorBookShare.DecimalPlaces = 2;
         authorBookShare.Minimum = 0M;
@@ -268,11 +283,11 @@ partial class AuthorsForm
 
         saveBookLinkButton.Name = "saveBookLinkButton";
         saveBookLinkButton.Text = "Зберегти";
-        saveBookLinkButton.Location = new Point(642, 637);
+        saveBookLinkButton.Location = new Point(642, 692);
         saveBookLinkButton.Size = new Size(140, 30);
         cancelBookLinkButton.Name = "cancelBookLinkButton";
         cancelBookLinkButton.Text = "Відміна";
-        cancelBookLinkButton.Location = new Point(800, 637);
+        cancelBookLinkButton.Location = new Point(800, 692);
         cancelBookLinkButton.Size = new Size(140, 30);
 
         Controls.Add(booksSectionLabel);
@@ -288,6 +303,29 @@ partial class AuthorsForm
         ((System.ComponentModel.ISupportInitialize)booksGrid).EndInit();
         ((System.ComponentModel.ISupportInitialize)authorBookShare).EndInit();
         ((System.ComponentModel.ISupportInitialize)grid).EndInit();
+        // Постійний заголовок: видно у конструкторі Visual Studio та під час запуску.
+        designerBanner.Name = "designerBanner";
+        designerBanner.BackColor = Color.FromArgb(213, 232, 247);
+        designerBanner.Location = new Point(0, 0);
+        designerBanner.Size = new Size(990, 55);
+        designerBanner.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        designerBannerIcon.Name = "designerBannerIcon";
+        designerBannerIcon.Image = (Image?)iconResources.GetObject("designerBannerIcon.Image");
+        designerBannerIcon.Location = new Point(25, 7);
+        designerBannerIcon.Size = new Size(40, 40);
+        designerBannerIcon.SizeMode = PictureBoxSizeMode.Zoom;
+        designerBannerTitle.Name = "designerBannerTitle";
+        designerBannerTitle.Text = "Автори";
+        designerBannerTitle.Location = new Point(80, 8);
+        designerBannerTitle.Size = new Size(880, 42);
+        designerBannerTitle.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        designerBannerTitle.AutoEllipsis = true;
+        designerBannerTitle.Font = new Font("Segoe UI", 19F, FontStyle.Bold);
+        designerBannerTitle.ForeColor = Color.FromArgb(34, 67, 104);
+        designerBannerTitle.BackColor = Color.Transparent;
+        designerBanner.Controls.Add(designerBannerIcon);
+        designerBanner.Controls.Add(designerBannerTitle);
+        Controls.Add(designerBanner);
         ResumeLayout(false);
         PerformLayout();
     }

@@ -121,6 +121,7 @@ internal static class WarehouseService
 
     public static long SaveOrder(Dictionary<string, object> values, long? id)
     {
+        Database.RequireWrite();
         string nextStatus = Convert.ToString(values["OrderStatus"]) ?? "";
         if (nextStatus is not ("Нове" or "В обробці" or "Виконано" or "Скасовано"))
             throw new InvalidOperationException("Оберіть правильний статус замовлення.");
@@ -176,6 +177,7 @@ internal static class WarehouseService
 
     public static void DeleteOrder(long id)
     {
+        Database.RequireWrite();
         using var con = Database.Open();
         using var tx = con.BeginTransaction();
         if (OrderStatus(con, tx, id) == "Виконано")
@@ -187,6 +189,7 @@ internal static class WarehouseService
 
     public static long SaveOrderItem(Dictionary<string, object> values, long? id)
     {
+        Database.RequireWrite();
         long orderId;
         if (id == null) orderId = Convert.ToInt64(values["OrderId"]);
         else
@@ -228,6 +231,7 @@ internal static class WarehouseService
 
     public static void DeleteOrderItem(long id)
     {
+        Database.RequireWrite();
         using var con = Database.Open();
         using var tx = con.BeginTransaction();
         long orderId = Number(con, tx,
@@ -242,6 +246,7 @@ internal static class WarehouseService
 
     public static long SavePrintRun(Dictionary<string, object> values, long? id)
     {
+        Database.RequireWrite();
         int qty = Convert.ToInt32(values["CopiesCount"]);
         if (qty <= 0) throw new InvalidOperationException("Кількість примірників повинна бути більшою за нуль.");
         object received = values["ReceiveDate"];
@@ -286,6 +291,7 @@ internal static class WarehouseService
 
     public static void DeletePrintRun(long id)
     {
+        Database.RequireWrite();
         using var con = Database.Open();
         using var tx = con.BeginTransaction();
         using var cmd = Command(con, tx,
@@ -301,6 +307,7 @@ internal static class WarehouseService
 
     public static void Adjustment(long bookId, int change, string note)
     {
+        Database.RequireWrite();
         if (change == 0) throw new ArgumentException("Вкажіть ненульову кількість.");
         if (string.IsNullOrWhiteSpace(note)) throw new ArgumentException("Вкажіть причину коригування.");
         using var con = Database.Open();
@@ -317,6 +324,7 @@ internal static class WarehouseService
 
     public static void SetMinimumStock(long bookId, int minimum)
     {
+        Database.RequireWrite();
         if (minimum < 0) throw new ArgumentException("Мінімальний запас не може бути від’ємним.");
         using var con = Database.Open();
         using var cmd = new MySqlCommand("UPDATE books SET MinimumStock=@minimum WHERE BookId=@bookId", con);

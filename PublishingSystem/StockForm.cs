@@ -69,7 +69,7 @@ public partial class StockForm : Form
         }
         catch (Exception ex)
         {
-            MessageBox.Show("Не вдалося завантажити склад. Спочатку виконайте SQL_СКЛАД_МІГРАЦІЯ.sql.\n" + ex.Message);
+            MessageBox.Show("Не вдалося завантажити склад. Перевірте таблицю stockmovements та представлення vw_bookstock.\n" + ex.Message);
         }
     }
 
@@ -87,8 +87,8 @@ public partial class StockForm : Form
         }
         try
         {
-            saveAdjustmentButton.Enabled = true;
-            saveMinimumButton.Enabled = true;
+            saveAdjustmentButton.Enabled = Database.CanWrite;
+            saveMinimumButton.Enabled = Database.CanWrite;
             var row = booksGrid.CurrentRow!;
             string title = Convert.ToString(row.Cells["Title"].Value) ?? "";
             selectedBookLabel.Text = "Рух книги: " + title;
@@ -116,6 +116,7 @@ public partial class StockForm : Form
 
     private void SaveAdjustment()
     {
+        if (!Database.CanWrite) return;
         if (CurrentBookId is not long bookId) return;
         int change = Decimal.ToInt32(quantityChange.Value);
         if (change == 0) { MessageBox.Show("Вкажіть кількість зі знаком плюс або мінус."); return; }
@@ -136,6 +137,7 @@ public partial class StockForm : Form
 
     private void SaveMinimum()
     {
+        if (!Database.CanWrite) return;
         if (CurrentBookId is not long bookId) return;
         try
         {

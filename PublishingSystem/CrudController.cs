@@ -58,6 +58,12 @@ internal sealed class CrudController
                 grid.CurrentCell = grid.Rows[e.RowIndex].Cells[e.ColumnIndex];
         };
         grid.SelectionChanged += (_, _) => { if (!loading) SelectionChanged?.Invoke(this, EventArgs.Empty); };
+        if (!Database.CanWrite)
+        {
+            save.Enabled = false;
+            edit.Enabled = false;
+            delete.Enabled = false;
+        }
         grid.ReadOnly = true;
         grid.AllowUserToAddRows = false;
         grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
@@ -142,6 +148,7 @@ internal sealed class CrudController
 
     public void BeginEdit()
     {
+        if (!Database.CanWrite) return;
         var row = grid.CurrentRow;
         if (row == null || row.IsNewRow || SelectedId == null) return;
         editingId = SelectedId.Value;
@@ -198,6 +205,7 @@ internal sealed class CrudController
 
     private void Save()
     {
+        if (!Database.CanWrite) return;
         try
         {
             var values = new Dictionary<string, object>();
@@ -235,6 +243,7 @@ internal sealed class CrudController
 
     private void Delete()
     {
+        if (!Database.CanWrite) return;
         if (SelectedId is not long id) return;
         if (MessageBox.Show("Видалити вибраний запис?", "Видалення",
             MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;

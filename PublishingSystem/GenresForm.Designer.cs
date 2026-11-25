@@ -29,12 +29,23 @@ namespace PublishingSystem
         }
 
         #region Windows Form Designer generated code
-        private void InitializeComponent()
+        private Panel designerBanner = null!;
+    private PictureBox designerBannerIcon = null!;
+    private Label designerBannerTitle = null!;
+
+    private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager iconResources = new System.ComponentModel.ComponentResourceManager(typeof(GenresForm));
+            designerBanner = new Panel();
+            designerBannerIcon = new PictureBox();
+            designerBannerTitle = new Label();
             components = new System.ComponentModel.Container();
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             dataGridView1 = new DataGridView();
+        dataGridView1.EnableHeadersVisualStyles = false;
+        dataGridView1.BackgroundColor = Color.White;
+        dataGridView1.GridColor = Color.FromArgb(204, 220, 235);
             contextMenuStrip1 = new ContextMenuStrip(components);
             редагуватиToolStripMenuItem = new ToolStripMenuItem();
             видалитиToolStripMenuItem = new ToolStripMenuItem();
@@ -57,17 +68,17 @@ namespace PublishingSystem
             // searchBox
             //
             searchBox.Name = "searchBox";
-            searchBox.Location = new Point(140, 24);
+            searchBox.Location = new Point(140, 79);
             searchBox.Size = new Size(490, 23);
             searchLabel.Name = "searchLabel";
             searchLabel.Text = "Пошук:";
-            searchLabel.Location = new Point(30, 27);
+            searchLabel.Location = new Point(30, 82);
             searchLabel.Size = new Size(100, 21);
             // 
             // dataGridView1
             // 
             dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle1.BackColor = SystemColors.ActiveCaption;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(187, 216, 239);
             dataGridViewCellStyle1.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold);
             dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
             dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
@@ -85,7 +96,7 @@ namespace PublishingSystem
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
             dataGridView1.DefaultCellStyle = dataGridViewCellStyle2;
             dataGridView1.EnableHeadersVisualStyles = false;
-            dataGridView1.Location = new Point(30, 60);
+            dataGridView1.Location = new Point(30, 115);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.ReadOnly = true;
             dataGridView1.Size = new Size(600, 300);
@@ -116,7 +127,7 @@ namespace PublishingSystem
             // label1
             // 
             label1.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold);
-            label1.Location = new Point(70, 384);
+            label1.Location = new Point(70, 439);
             label1.Name = "label1";
             label1.Size = new Size(105, 21);
             label1.TabIndex = 1;
@@ -125,7 +136,7 @@ namespace PublishingSystem
             // label2
             // 
             label2.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold);
-            label2.Location = new Point(70, 416);
+            label2.Location = new Point(70, 471);
             label2.Name = "label2";
             label2.Size = new Size(105, 21);
             label2.TabIndex = 2;
@@ -134,7 +145,7 @@ namespace PublishingSystem
             // label3
             // 
             label3.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold);
-            label3.Location = new Point(35, 448);
+            label3.Location = new Point(35, 503);
             label3.Name = "label3";
             label3.Size = new Size(145, 21);
             label3.TabIndex = 3;
@@ -143,7 +154,7 @@ namespace PublishingSystem
             // label4
             // 
             label4.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold);
-            label4.Location = new Point(70, 480);
+            label4.Location = new Point(70, 535);
             label4.Name = "label4";
             label4.Size = new Size(105, 21);
             label4.TabIndex = 4;
@@ -151,9 +162,9 @@ namespace PublishingSystem
             // 
             // textBox1
             // 
-            textBox1.BackColor = SystemColors.ActiveCaption;
+            textBox1.BackColor = Color.FromArgb(187, 216, 239);
             textBox1.Font = new Font("Microsoft Sans Serif", 8.25F);
-            textBox1.Location = new Point(180, 380);
+            textBox1.Location = new Point(180, 435);
             textBox1.Name = "textBox1";
             textBox1.ReadOnly = true;
             textBox1.Size = new Size(81, 20);
@@ -162,7 +173,7 @@ namespace PublishingSystem
             // textBox2
             // 
             textBox2.Font = new Font("Microsoft Sans Serif", 8.25F);
-            textBox2.Location = new Point(180, 412);
+            textBox2.Location = new Point(180, 467);
             textBox2.Name = "textBox2";
             textBox2.Size = new Size(450, 20);
             textBox2.TabIndex = 2;
@@ -170,7 +181,7 @@ namespace PublishingSystem
             // textBox3
             // 
             textBox3.Font = new Font("Microsoft Sans Serif", 8.25F);
-            textBox3.Location = new Point(180, 444);
+            textBox3.Location = new Point(180, 499);
             textBox3.Name = "textBox3";
             textBox3.Size = new Size(81, 20);
             textBox3.TabIndex = 3;
@@ -178,7 +189,7 @@ namespace PublishingSystem
             // textBox4
             // 
             textBox4.Font = new Font("Microsoft Sans Serif", 8.25F);
-            textBox4.Location = new Point(180, 476);
+            textBox4.Location = new Point(180, 531);
             textBox4.Name = "textBox4";
             textBox4.Size = new Size(450, 20);
             textBox4.TabIndex = 4;
@@ -186,7 +197,7 @@ namespace PublishingSystem
             // button1
             // 
             button1.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold);
-            button1.Location = new Point(200, 510);
+            button1.Location = new Point(200, 565);
             button1.Name = "button1";
             button1.Size = new Size(150, 30);
             button1.TabIndex = 5;
@@ -197,7 +208,7 @@ namespace PublishingSystem
             // button2
             // 
             button2.Font = new Font("Microsoft Sans Serif", 8.25F, FontStyle.Bold);
-            button2.Location = new Point(365, 510);
+            button2.Location = new Point(365, 565);
             button2.Name = "button2";
             button2.Size = new Size(150, 30);
             button2.TabIndex = 6;
@@ -209,8 +220,8 @@ namespace PublishingSystem
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = SystemColors.GrayText;
-            ClientSize = new Size(684, 561);
+            BackColor = Color.FromArgb(234, 244, 252);
+            ClientSize = new Size(684, 616);
             Controls.Add(dataGridView1);
             Controls.Add(searchLabel);
             Controls.Add(searchBox);
@@ -228,11 +239,35 @@ namespace PublishingSystem
             MinimizeBox = false;
             Name = "GenresForm";
             StartPosition = FormStartPosition.CenterScreen;
+            Icon = (Icon?)iconResources.GetObject("$this.Icon");
             Text = "Жанри";
             Shown += GenresForm_Shown;
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             contextMenuStrip1.ResumeLayout(false);
-            ResumeLayout(false);
+            // Постійний заголовок: видно у конструкторі Visual Studio та під час запуску.
+        designerBanner.Name = "designerBanner";
+        designerBanner.BackColor = Color.FromArgb(213, 232, 247);
+        designerBanner.Location = new Point(0, 0);
+        designerBanner.Size = new Size(684, 55);
+        designerBanner.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        designerBannerIcon.Name = "designerBannerIcon";
+        designerBannerIcon.Image = (Image?)iconResources.GetObject("designerBannerIcon.Image");
+        designerBannerIcon.Location = new Point(25, 7);
+        designerBannerIcon.Size = new Size(40, 40);
+        designerBannerIcon.SizeMode = PictureBoxSizeMode.Zoom;
+        designerBannerTitle.Name = "designerBannerTitle";
+        designerBannerTitle.Text = "Жанри";
+        designerBannerTitle.Location = new Point(80, 8);
+        designerBannerTitle.Size = new Size(574, 42);
+        designerBannerTitle.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        designerBannerTitle.AutoEllipsis = true;
+        designerBannerTitle.Font = new Font("Segoe UI", 19F, FontStyle.Bold);
+        designerBannerTitle.ForeColor = Color.FromArgb(34, 67, 104);
+        designerBannerTitle.BackColor = Color.Transparent;
+        designerBanner.Controls.Add(designerBannerIcon);
+        designerBanner.Controls.Add(designerBannerTitle);
+        Controls.Add(designerBanner);
+        ResumeLayout(false);
             PerformLayout();
         }
         #endregion

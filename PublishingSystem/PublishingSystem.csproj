@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -6,13 +6,35 @@
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>Resources\publisher.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="MySql.Data" Version="9.5.0" />
+    <Content Include="Resources\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="rep_copy\**\*">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="LoginForm.cs"><SubType>Form</SubType></Compile>
+    <Compile Update="LoginForm.Designer.cs"><DependentUpon>LoginForm.cs</DependentUpon></Compile>
+    <EmbeddedResource Update="LoginForm.resx"><DependentUpon>LoginForm.cs</DependentUpon></EmbeddedResource>
+    <Compile Update="AboutForm.cs"><SubType>Form</SubType></Compile>
+    <Compile Update="AboutForm.Designer.cs"><DependentUpon>AboutForm.cs</DependentUpon></Compile>
+    <EmbeddedResource Update="AboutForm.resx"><DependentUpon>AboutForm.cs</DependentUpon></EmbeddedResource>
+    <Compile Update="Form1.cs"><SubType>Form</SubType></Compile>
+    <Compile Update="Form1.Designer.cs"><DependentUpon>Form1.cs</DependentUpon></Compile>
+    <EmbeddedResource Update="Form1.resx"><DependentUpon>Form1.cs</DependentUpon></EmbeddedResource>
+    <Compile Update="GenresForm.cs"><SubType>Form</SubType></Compile>
+    <Compile Update="GenresForm.Designer.cs"><DependentUpon>GenresForm.cs</DependentUpon></Compile>
+    <EmbeddedResource Update="GenresForm.resx"><DependentUpon>GenresForm.cs</DependentUpon></EmbeddedResource>
+    <Compile Update="PrintersForm.cs"><SubType>Form</SubType></Compile>
+    <Compile Update="PrintersForm.Designer.cs"><DependentUpon>PrintersForm.cs</DependentUpon></Compile>
+    <EmbeddedResource Update="PrintersForm.resx"><DependentUpon>PrintersForm.cs</DependentUpon></EmbeddedResource>
   </ItemGroup>
 
   <ItemGroup>

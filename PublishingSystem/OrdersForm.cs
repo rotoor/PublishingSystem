@@ -57,13 +57,6 @@ public partial class OrdersForm : Form
         };
         orders.SelectionChanged += (_,_) => OnOrderChanged();
         viewBookButton.Click += (_,_) => OpenSelectedBook();
-        var reportButton = new Button
-        {
-            Name = "exportOrderSpecification",
-            Text = "Специфікація Word",
-            Location = new Point(30, 700),
-            Size = new Size(185, 30)
-        };
         reportButton.Click += (_, _) =>
         {
             if (orders.IsEditing || orderItems.IsEditing)
@@ -75,7 +68,6 @@ public partial class OrdersForm : Form
             if (!id.HasValue) { MessageBox.Show("Спочатку виберіть замовлення у верхній таблиці."); return; }
             OfficeReports.SaveAndOpen(() => OfficeReports.GenerateOrderSpecification(id.Value));
         };
-        Controls.Add(reportButton);
         showButton.Click += (_,_) => { if (dateTo.Value.Date < dateFrom.Value.Date)
             MessageBox.Show("Кінцева дата раніше початкової."); else orders.Reload(); };
         Shown += (_,_) => { InitializeData(); dataInitialized = true; };
@@ -124,7 +116,7 @@ public partial class OrdersForm : Form
         if (currentOrderId == id) return;
         currentOrderId = id;
         orderItems.Clear();
-        saveItem.Enabled = id != 0;
+        saveItem.Enabled = id != 0 && Database.CanWrite;
         cancelItem.Enabled = id != 0;
         itemsGrid.Enabled = id != 0;
         if (id != 0) orderItems.Reload();

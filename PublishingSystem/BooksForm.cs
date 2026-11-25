@@ -136,7 +136,7 @@ public partial class BooksForm : Form
         bookAuthors.Clear();
         bool hasBook = currentBookId != 0;
         authorsGrid.Enabled = hasBook;
-        saveAuthorLinkButton.Enabled = hasBook;
+        saveAuthorLinkButton.Enabled = hasBook && Database.CanWrite;
         cancelAuthorLinkButton.Enabled = hasBook;
         if (hasBook) bookAuthors.Reload();
         else authorsGrid.DataSource = null;

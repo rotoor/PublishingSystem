@@ -59,6 +59,7 @@ namespace PublishingSystem
 
         private void button1_Click(object? sender, EventArgs e)
         {
+            if (!Database.CanWrite) return;
             if (string.IsNullOrWhiteSpace(textBox2.Text))
             {
                 MessageBox.Show("Вкажіть назву жанру.");
@@ -108,6 +109,7 @@ namespace PublishingSystem
 
         private void редагуватиToolStripMenuItem_Click(object? sender, EventArgs e)
         {
+            if (!Database.CanWrite) return;
             if (!TryGetCurrentId(out _))
                 return;
 
@@ -127,6 +129,7 @@ namespace PublishingSystem
 
         private void видалитиToolStripMenuItem_Click(object? sender, EventArgs e)
         {
+            if (!Database.CanWrite) return;
             if (!TryGetCurrentId(out uint id))
                 return;
 

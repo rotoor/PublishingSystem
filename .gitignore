@@ -361,3 +361,8 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# Local SQL scripts should not be committed with the WinForms application
+*.sql
+
+# Generated Office reports; keep the rep_copy templates tracked
+**/rep/

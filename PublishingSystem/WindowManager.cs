@@ -5,6 +5,13 @@ internal static class WindowManager
 {
     private static readonly Dictionary<string, Form> OpenWindows = new(StringComparer.Ordinal);
 
+    public static void CloseAll()
+    {
+        foreach (Form form in OpenWindows.Values.ToArray())
+            if (!form.IsDisposed) form.Close();
+        OpenWindows.Clear();
+    }
+
     public static T Open<T>(string key, Func<T> factory) where T : Form
     {
         if (OpenWindows.TryGetValue(key, out Form? current) && !current.IsDisposed)
@@ -17,6 +24,8 @@ internal static class WindowManager
         }
 
         T form = factory();
+        UiTheme.DecorateForm(form, key);
+        if (!Database.CanWrite) UiTheme.ApplyReadOnly(form);
         OpenWindows[key] = form;
         form.FormClosed += (_, _) =>
         {
