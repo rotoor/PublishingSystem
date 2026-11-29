@@ -169,19 +169,6 @@ dotnet run --project .\PublishingSystem\PublishingSystem.csproj
 | «Не знайдено шаблон звіту» | Переконайтеся, що папка `rep_copy` є поруч із виконуваним файлом |
 | `dotnet` або `mysql` не розпізнається | Встановіть відповідне ПЗ та перевірте `PATH` |
 
-## Додавання бази до Git (для автора репозиторію)
 
-У корені репозиторію створіть папку `database`, помістіть туди файл `publishing_radchuk.sql` і виконайте:
-
-```bat
-git add README.md
-git add -f database/publishing_radchuk.sql
-git commit -m "Add setup instructions and MySQL database dump"
-git push
-```
-
-Команда `git add -f` потрібна, тому що в `.gitignore` проєкту є правило `*.sql`. Переконайтеся, що дамп не містить реальних приватних даних користувачів чи паролів перед публікацією репозиторію.
-
----
 
 **Навчальний проєкт:** НУВГП, ІСТ-41, 2026.
